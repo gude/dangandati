@@ -821,7 +821,7 @@
 
 <div class="quiz-container" id="quizApp">
     <div class="header">
-        <div class="event-tag">浙江树人大学 · 国际档案日活动</div>
+        <div class="event-tag">浙江树人学院 · 国际档案日活动</div>
         <h1><span>国际档案日</span><span>知识挑战</span></h1>
         <p>档案与时代同行</p>
         <div class="hero-visual" aria-hidden="true">
@@ -966,9 +966,6 @@
                 <button class="secondary" id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>上一题</button>
                 <button class="primary" id="nextBtn">${currentIndex === totalQ-1 ? '提交答卷' : '下一题'}</button>
             </div>
-            <div class="restart-area">
-                <button class="secondary" id="restartQuizBtn">重新抽题 · 再答一次</button>
-            </div>
             <div class="footer-note">国际档案日主题活动 | 每题仅有一个正确答案，提交后自动评分</div>
         `;
         dynamicPanel.innerHTML = html;
@@ -1024,10 +1021,6 @@
                 renderCurrentQuestion();
             }
         });
-        document.getElementById('restartQuizBtn')?.addEventListener('click', () => {
-            resetAndRestart();
-        });
-
         // 更新时间显示
         const timerSpan = document.getElementById('timerDisplay');
         if (timerSpan) timerSpan.innerText = formatTime(timeLeft);
@@ -1067,6 +1060,8 @@
         if (timerInterval) clearInterval(timerInterval);
         quizActive = false;
         isFinished = true;
+        // 标记已完成，不允许再次参与
+        localStorage.setItem('quiz_completed_dangan', '1');
         // 计算成绩
         let correctCount = 0;
         const details = [];
@@ -1110,12 +1105,10 @@
                     </div>
                 </details>
                 <div class="restart-area">
-                    <button id="finalRestartBtn" class="primary">重新开始挑战</button>
                 </div>
             </div>
         `;
         dynamicPanel.innerHTML = resultHtml;
-        document.getElementById('finalRestartBtn')?.addEventListener('click', () => resetAndRestart());
     }
 
     // 重置整个活动（重新抽题，重新计时）
@@ -1135,6 +1128,18 @@
 
     // 初始化程序 (首次加载)
     function initQuiz() {
+        // 检查是否已经参与过
+        if (localStorage.getItem('quiz_completed_dangan')) {
+            dynamicPanel.innerHTML = `
+                <div class="result-panel">
+                    <div class="result-title">已完成挑战</div>
+                    <div class="score-big">✓</div>
+                    <div class="score-meta">您已参与过本次答题活动</div>
+                    <div class="feedback">每人仅限参与一次，感谢您对国际档案日活动的支持！</div>
+                </div>
+            `;
+            return;
+        }
         // 随机抽10题
         currentQuestions = getRandomQuestions(10, FULL_QUESTION_SET);
         userAnswers = new Array(10).fill(null);
