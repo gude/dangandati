@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>国际档案日 · 档案知识挑战赛</title>
+    <style>
+        :root {
+            --ink: #101828;
+            --muted: #667085;
+            --subtle: #f5f7fb;
+            --card: rgba(255, 255, 255, 0.92);
+            --line: rgba(16, 24, 40, 0.1);
+            --navy: #102a75;
+            --blue: #2251ff;
+            --cyan: #13b7c8;
+            --green: #0b806a;
+            --gold: #f2b84b;
+            --coral: #eb5a46;
+            --shadow: 0 24px 70px rgba(14, 36, 70, 0.18);
+            --radius: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            min-height: 100%;
+            background: #edf3ff;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            overflow-x: hidden;
+            color: var(--ink);
+            font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background:
+                linear-gradient(135deg, rgba(34, 81, 255, 0.12) 0 1px, transparent 1px 100%) 0 0 / 28px 28px,
+                linear-gradient(160deg, #f8fbff 0%, #eef5ff 34%, #e9fbf7 68%, #fff7e6 100%);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(118deg, rgba(34, 81, 255, 0.16), transparent 36%),
+                linear-gradient(246deg, rgba(11, 128, 106, 0.16), transparent 42%),
+                linear-gradient(0deg, rgba(255, 255, 255, 0.72), transparent 50%);
+        }
+
+        .quiz-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 390px;
+            min-height: min(860px, calc(100vh - 48px));
+            min-height: min(860px, calc(100dvh - 48px));
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: 32px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.96), rgba(247,250,255,0.96)),
+                #f7faff;
+            box-shadow: var(--shadow);
+        }
+
+        .header {
+            position: relative;
+            overflow: hidden;
+            padding: 28px 24px 116px;
+            color: #fff;
+            background:
+                radial-gradient(circle at 78% 24%, rgba(242,184,75,0.36), transparent 23%),
+                radial-gradient(circle at 86% 70%, rgba(19,183,200,0.42), transparent 28%),
+                linear-gradient(90deg, rgba(255,255,255,0.1) 0 1px, transparent 1px 100%) 0 0 / 34px 34px,
+                linear-gradient(135deg, #1736a5 0%, #1268c7 44%, #087765 100%);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 42px;
+            z-index: 0;
+            background: linear-gradient(180deg, transparent, rgba(247,250,255,0.98));
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            width: 210px;
+            height: 210px;
+            right: -72px;
+            top: 18px;
+            z-index: 0;
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 50%;
+            box-shadow: inset 0 0 42px rgba(255,255,255,0.1);
+        }
+
+        .event-tag {
+            position: relative;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            max-width: 100%;
+            min-height: 28px;
+            padding: 5px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.74rem;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .event-tag::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 12px rgba(242,184,75,0.9);
+        }
+
+        .header h1 {
+            position: relative;
+            z-index: 3;
+            margin-top: 16px;
+            max-width: 340px;
+            font-size: clamp(2.1rem, 11vw, 3.6rem);
+            line-height: 1.02;
+            font-weight: 900;
+            letter-spacing: 0;
+            text-shadow: 0 8px 24px rgba(8, 25, 76, 0.28);
+        }
+
+        .header h1 span {
+            display: block;
+        }
+
+        .header p {
+            position: relative;
+            z-index: 3;
+            margin-top: 12px;
+            max-width: 320px;
+            color: rgba(255, 255, 255, 0.86);
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.55;
+        }
+
+        .hero-visual {
+            position: absolute;
+            right: -34px;
+            top: 132px;
+            width: 126px;
+            height: 138px;
+            opacity: 0.48;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 24px 2px 0 24px;
+            border: 1px solid rgba(255,255,255,0.26);
+            border-radius: 28px;
+            transform: rotate(10deg);
+        }
+
+        .visual-card {
+            position: absolute;
+            width: 94px;
+            height: 116px;
+            border: 1px solid rgba(255,255,255,0.38);
+            border-radius: 18px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0.12)),
+                rgba(255,255,255,0.1);
+            box-shadow: 0 24px 40px rgba(6, 32, 78, 0.24);
+            backdrop-filter: blur(16px);
+        }
+
+        .visual-card.card-a {
+            right: 18px;
+            top: 8px;
+            transform: rotate(8deg);
+        }
+
+        .visual-card.card-b {
+            right: 38px;
+            top: 24px;
+            opacity: 0.68;
+            transform: rotate(-9deg);
+        }
+
+        .visual-card::before,
+        .visual-card::after {
+            content: '';
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.55);
+        }
+
+        .visual-card::before {
+            top: 28px;
+            box-shadow: 0 20px 0 rgba(255,255,255,0.28), 0 40px 0 rgba(255,255,255,0.22);
+        }
+
+        .visual-card::after {
+            bottom: 16px;
+            width: 34px;
+            right: auto;
+            background: var(--gold);
+        }
+
+        .visual-seal {
+            position: absolute;
+            right: 6px;
+            bottom: 16px;
+            width: 46px;
+            height: 46px;
+            border: 1px solid rgba(255,255,255,0.42);
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(242,184,75,0.95), rgba(235,90,70,0.88));
+            box-shadow: 0 12px 28px rgba(235,90,70,0.22);
+        }
+
+        .visual-seal::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 2px solid rgba(255,255,255,0.78);
+            border-radius: 50%;
+        }
+
+        .badge {
+            position: absolute;
+            z-index: 3;
+            left: 24px;
+            right: auto;
+            width: calc(100% - 48px);
+            bottom: 18px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            padding: 8px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(14px);
+        }
+
+        .badge span {
+            min-width: 0;
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            color: #fff;
+            background: rgba(255,255,255,0.14);
+            font-size: 0.78rem;
+            font-weight: 850;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .content {
+            position: relative;
+            z-index: 4;
+            margin-top: -10px;
+            padding: 0 18px 22px;
+        }
+
+        .info-bar {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding: 14px;
+            border: 1px solid rgba(255,255,255,0.74);
+            border-radius: var(--radius);
+            background: rgba(255,255,255,0.9);
+            box-shadow: 0 18px 48px rgba(14, 36, 70, 0.14);
+            backdrop-filter: blur(18px);
+            animation: riseIn 0.45s ease both;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .q-counter,
+        .timer-box {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+            color: var(--ink);
+        }
+
+        .q-counter span,
+        .timer-box span:first-child {
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .q-counter strong {
+            font-size: 1.08rem;
+            font-weight: 900;
+        }
+
+        .timer {
+            min-width: 68px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--coral), #d23f6f);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.98rem;
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: 0;
+        }
+
+        .progress-track {
+            position: relative;
+            height: 8px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #e6ebf5;
+        }
+
+        .progress-track span {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: var(--progress, 10%);
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--blue), var(--cyan), var(--gold));
+            transition: width 0.25s ease;
+        }
+
+        .question-area {
+            margin-bottom: 18px;
+        }
+
+        .question-card {
+            position: relative;
+            margin-bottom: 14px;
+            padding: 20px 18px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background:
+                radial-gradient(circle at 92% 20%, rgba(242,184,75,0.22), transparent 22%),
+                linear-gradient(135deg, rgba(34,81,255,0.06), transparent 52%),
+                linear-gradient(180deg, #ffffff, #fbfcff);
+            box-shadow: 0 18px 44px rgba(14, 36, 70, 0.12);
+            animation: riseIn 0.52s ease both;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 18px;
+            bottom: 18px;
+            width: 4px;
+            border-radius: 0 999px 999px 0;
+            background: linear-gradient(180deg, var(--blue), var(--cyan), var(--gold));
+        }
+
+        .question-kicker {
+            margin-bottom: 10px;
+            color: var(--blue);
+            font-size: 0.72rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .question-text {
+            color: #111827;
+            font-size: clamp(1.16rem, 5vw, 1.45rem);
+            font-weight: 900;
+            line-height: 1.5;
+        }
+
+        .options-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option-item {
+            position: relative;
+            display: grid;
+            grid-template-columns: 24px 42px 1fr;
+            gap: 10px;
+            align-items: center;
+            min-height: 60px;
+            padding: 11px 12px;
+            border: 1px solid rgba(16, 24, 40, 0.1);
+            border-radius: 18px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.96);
+            box-shadow: 0 10px 28px rgba(14, 36, 70, 0.08);
+            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+            animation: optionIn 0.42s ease both;
+            animation-delay: calc(var(--option-index, 0) * 55ms);
+        }
+
+        .option-item:active {
+            transform: scale(0.985);
+        }
+
+        .option-item:has(input:checked) {
+            border-color: rgba(34, 81, 255, 0.42);
+            background: linear-gradient(135deg, rgba(34,81,255,0.1), rgba(19,183,200,0.08) 48%, rgba(242,184,75,0.12));
+            box-shadow: 0 14px 34px rgba(34, 81, 255, 0.14);
+        }
+
+        .option-item:has(input:checked)::after {
+            content: '已选';
+            position: absolute;
+            right: 12px;
+            top: 10px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            color: var(--blue);
+            background: rgba(255,255,255,0.74);
+            font-size: 0.68rem;
+            font-weight: 900;
+        }
+
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            accent-color: var(--blue);
+            cursor: pointer;
+        }
+
+        .option-prefix {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            color: #1d2b53;
+            background: #eef3ff;
+            font-size: 0.95rem;
+            font-weight: 900;
+        }
+
+        .option-item:has(input:checked) .option-prefix {
+            color: #fff;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+        }
+
+        .option-text {
+            min-width: 0;
+            color: #263142;
+            font-size: 0.98rem;
+            font-weight: 650;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+
+        .action-buttons {
+            position: sticky;
+            bottom: max(12px, env(safe-area-inset-bottom));
+            z-index: 5;
+            display: grid;
+            grid-template-columns: 0.82fr 1.18fr;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,0.76);
+            border-radius: 22px;
+            background: rgba(255,255,255,0.86);
+            box-shadow: 0 16px 48px rgba(14, 36, 70, 0.16);
+            backdrop-filter: blur(16px);
+        }
+
+        button {
+            min-height: 50px;
+            border: 0;
+            border-radius: 16px;
+            padding: 12px 14px;
+            color: var(--ink);
+            background: #eef2f8;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 900;
+            letter-spacing: 0;
+            transition: transform 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
+            transform: none;
+        }
+
+        button.primary {
+            color: #fff;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            box-shadow: 0 10px 22px rgba(34, 81, 255, 0.24);
+        }
+
+        button.secondary {
+            color: #263142;
+            background: #edf1f7;
+        }
+
+        .restart-area {
+            display: flex;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .restart-area button {
+            min-height: 42px;
+            padding: 8px 14px;
+            color: var(--muted);
+            background: transparent;
+            box-shadow: none;
+            font-size: 0.86rem;
+        }
+
+        .footer-note {
+            margin: 14px 6px 0;
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.76rem;
+            line-height: 1.5;
+        }
+
+        .result-panel {
+            padding: 24px 18px 20px;
+            border: 1px solid rgba(255,255,255,0.7);
+            border-radius: 28px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(242,184,75,0.26), transparent 28%),
+                linear-gradient(135deg, rgba(34,81,255,0.09), transparent 44%),
+                linear-gradient(180deg, rgba(255,255,255,0.96), rgba(247,250,255,0.96));
+            box-shadow: 0 20px 48px rgba(14, 36, 70, 0.14);
+            animation: riseIn 0.45s ease both;
+        }
+
+        .result-title {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 32px;
+            margin-bottom: 12px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--blue), var(--green));
+            font-size: 0.84rem;
+            font-weight: 900;
+        }
+
+        .score-big {
+            width: 148px;
+            height: 148px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2px auto 14px;
+            border: 10px solid rgba(34, 81, 255, 0.12);
+            border-radius: 50%;
+            color: var(--blue);
+            background: #fff;
+            box-shadow: inset 0 0 0 1px rgba(34,81,255,0.16), 0 18px 38px rgba(14, 36, 70, 0.12);
+            font-size: 2.4rem;
+            font-weight: 950;
+            line-height: 1;
+        }
+
+        .score-big span {
+            margin-left: 2px;
+            font-size: 1.1rem;
+        }
+
+        .score-meta {
+            color: #1f2937;
+            font-size: 1.06rem;
+            font-weight: 900;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border: 1px solid rgba(34, 81, 255, 0.12);
+            border-radius: 18px;
+            color: #344054;
+            background: rgba(255, 255, 255, 0.78);
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.55;
+        }
+
+        details {
+            margin-top: 16px;
+            text-align: left;
+        }
+
+        summary {
+            cursor: pointer;
+            color: var(--blue);
+            text-align: center;
+            font-weight: 900;
+            list-style-position: inside;
+        }
+
+        .answer-list {
+            max-height: 320px;
+            overflow-y: auto;
+            margin-top: 12px;
+            padding-right: 2px;
+        }
+
+        .answer-item {
+            margin: 0 0 10px;
+            padding: 12px;
+            border: 1px solid rgba(16, 24, 40, 0.08);
+            border-radius: 16px;
+            background: rgba(255,255,255,0.82);
+            color: #344054;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .answer-status {
+            display: inline-flex;
+            margin-left: 6px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            color: #fff;
+            background: var(--green);
+            font-size: 0.74rem;
+            font-weight: 900;
+        }
+
+        .answer-status.wrong {
+            background: var(--coral);
+        }
+
+        hr {
+            margin: 18px 0;
+            border: 0;
+            border-top: 1px solid rgba(16, 24, 40, 0.1);
+        }
+
+        @keyframes riseIn {
+            from {
+                transform: translateY(14px);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes optionIn {
+            from {
+                transform: translateX(10px);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        @media (hover: hover) {
+            .option-item:hover {
+                transform: translateY(-2px);
+                border-color: rgba(34, 81, 255, 0.28);
+            }
+
+            button:hover {
+                filter: brightness(1.02);
+            }
+        }
+
+        @media (max-width: 520px) {
+            body {
+                align-items: stretch;
+                justify-content: flex-start;
+                padding: 0;
+                background: #f4f7ff;
+            }
+
+            body::before {
+                display: none;
+            }
+
+            .quiz-container {
+                width: 100%;
+                max-width: 390px;
+                min-height: 100vh;
+                min-height: 100dvh;
+                border: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .header {
+                padding: calc(22px + env(safe-area-inset-top)) 18px 104px;
+            }
+
+            .header h1 {
+                max-width: 300px;
+                font-size: clamp(2.45rem, 11vw, 3rem);
+            }
+
+            .badge {
+                left: 18px;
+                right: auto;
+                width: calc(100% - 36px);
+                bottom: 16px;
+            }
+
+            .hero-visual {
+                right: -34px;
+                top: 136px;
+                opacity: 0.38;
+                transform: scale(0.82);
+                transform-origin: top right;
+            }
+
+            .badge span {
+                min-height: 38px;
+                font-size: 0.72rem;
+            }
+
+            .content {
+                margin-top: -18px;
+                padding: 0 14px calc(18px + env(safe-area-inset-bottom));
+            }
+
+            .status-row {
+                display: grid;
+                gap: 8px;
+            }
+
+            .q-counter,
+            .timer-box {
+                justify-content: space-between;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hero-visual {
+                opacity: 0.48;
+                transform: scale(0.74);
+            }
+
+            .option-item {
+                grid-template-columns: 22px 36px 1fr;
+            }
+
+            .option-prefix {
+                width: 32px;
+                height: 32px;
+            }
+
+            .status-row {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .timer-box {
+                justify-content: space-between;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .info-bar,
+            .question-card,
+            .option-item,
+            .result-panel {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container" id="quizApp">
+    <div class="header">
+        <div class="event-tag">浙江树人大学 · 国际档案日活动</div>
+        <h1><span>国际档案日</span><span>知识挑战</span></h1>
+        <p>档案与时代同行</p>
+        <div class="hero-visual" aria-hidden="true">
+            <div class="visual-card card-b"></div>
+            <div class="visual-card card-a"></div>
+            <div class="visual-seal"></div>
+        </div>
+        <div class="badge">
+            <span>随机10题</span>
+            <span>限时180秒</span>
+            <span>提交即评分</span>
+        </div>
+    </div>
+    <div class="content" id="mainContent">
+        <!-- 动态渲染区域 -->
+        <div id="dynamicPanel"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- 1. 定义题库 (50道完整题目) ----------
+    // 每个对象: 题干 text, 选项数组 options(ABCD), 正确选项的"文本" answer
+    // 注意选项索引 0->A,1->B,2->C,3->D
+    const FULL_QUESTION_SET = [
+        {"text": "国际档案日的日期是每年的（）。", "options": ["6月6日", "6月9日", "9月6日", "9月9日"], "answer": "6月9日"},
+        {"text": "2026年是第几个国际档案日（）。", "options": ["18", "19", "20", "21"], "answer": "19"},
+        {"text": "2026年国际档案日主题是（）。", "options": ["档案见证历史", "档案与时代同行", "档案守护未来", "兰台筑梦"], "answer": "档案与时代同行"},
+        {"text": "国际档案理事会（ICA）成立于（）。", "options": ["1948年", "1958年", "2007年", "2013年"], "answer": "1948年"},
+        {"text": "国际档案日正式确立于（）。", "options": ["1948年", "2007年", "2008年", "2013年"], "answer": "2007年"},
+        {"text": "我国从哪一年开始将6月9日定为全国档案宣传日（）。", "options": ["2007", "2008", "2013", "2019"], "answer": "2013"},
+        {"text": "我国古代档案在商代称为（）。", "options": ["册", "中", "典籍", "文书"], "answer": "册"},
+        {"text": "我国古代档案在周代称为（）。", "options": ["册", "中", "案卷", "簿书"], "answer": "中"},
+        {"text": "“兰台”最早是哪个时期的档案机构代称（）。", "options": ["战国楚", "秦", "汉", "唐"], "answer": "战国楚"},
+        {"text": "档案工作者被称为（）。", "options": ["太史人", "兰台人", "文书人", "典籍人"], "answer": "兰台人"},
+        {"text": "档案工作基本内容不包括（）。", "options": ["收集", "整理", "销售", "利用"], "answer": "销售"},
+        {"text": "截至2026年5月，中国入选《世界记忆名录》的档案文献共有（）。", "options": ["16项", "18项", "20项", "22项"], "answer": "18项"},
+        {"text": "下列哪项不属于世界记忆名录中国项目（）。", "options": ["甲骨文", "本草纲目", "四库全书", "南京大屠杀档案"], "answer": "四库全书"},
+        {"text": "首次入选世界记忆名录的中国档案是（）。", "options": ["清代科举大金榜", "中国传统音乐录音档案", "纳西东巴古籍", "样式雷图档"], "answer": "中国传统音乐录音档案"},
+        {"text": "国际档案日设立的目的不包括（）。", "options": ["提高公众对档案重要性的认识", "提升档案全球知名度", "推动档案商业化运营", "展示稀有独特档案文献"], "answer": "推动档案商业化运营"},
+        {"text": "档案是直接形成的对国家和社会具有（）的历史记录。", "options": ["宣传价值", "保存价值", "娱乐价值", "交易价值"], "answer": "保存价值"},
+        {"text": "浙江树人学院档案馆前身是（）。", "options": ["档案科", "综合档案室", "文书室", "校史室"], "answer": "综合档案室"},
+        {"text": "学校综合档案室成立于（）。", "options": ["1998年", "2008年", "2012年", "2018年"], "answer": "1998年"},
+        {"text": "学校综合档案室更名为档案馆是在（）。", "options": ["1998年", "2012年", "2015年", "2020年"], "answer": "2012年"},
+        {"text": "树人档案馆的工作理念是（）。", "options": ["为党管档、为校守史、为师生服务", "依法治档、科学管档、智慧用档", "存史资政、服务育人", "守护校史、传承文脉"], "answer": "为党管档、为校守史、为师生服务"},
+        {"text": "档案馆馆藏包含几个学校全宗（）。", "options": ["3个", "5个", "7个", "9个"], "answer": "5个"},
+        {"text": "档案馆馆藏总量约（）。", "options": ["36万件", "46万件", "56万件", "66万件"], "answer": "56万件"},
+        {"text": "下列哪项不属于树人档案馆藏类别（）。", "options": ["党群", "教学", "科研", "文物"], "answer": "文物"},
+        {"text": "查济民大厦奠基时间是（）。", "options": ["1989年12月", "1990年7月", "1991年4月", "1992年5月"], "answer": "1989年12月"},
+        {"text": "查济民大厦落成典礼在（）。", "options": ["1990年", "1991年", "1992年", "1993年"], "answer": "1991年"},
+        {"text": "新教学主楼（A1、A2、A3、A4楼）奠基于（）。", "options": ["2000年", "2001年", "2002年", "2003年"], "answer": "2001年"},
+        {"text": "图书信息大楼开工典礼在（）。", "options": ["2001年", "2002年", "2003年", "2004年"], "answer": "2002年"},
+        {"text": "建校二十周年庆祝大会在（）举行。", "options": ["树人广场", "查济民大厦", "体育馆", "9号楼"], "answer": "树人广场"},
+        {"text": "新树大成立大会在（）前举行。", "options": ["9号楼", "行政中心", "体育馆", "树人之家"], "answer": "9号楼"},
+        {"text": "9号楼现为（）。", "options": ["行政楼", "交叉科学研究院大楼", "教学楼", "宿舍"], "answer": "交叉科学研究院大楼"},
+        {"text": "杭州校区行政中心（现综合楼）开工于（）。", "options": ["2004年", "2005年", "2006年", "2007年"], "answer": "2005年"},
+        {"text": "新体育馆奠基时间是（）。", "options": ["2004年", "2005年", "2006年", "2007年"], "answer": "2005年"},
+        {"text": "体育馆开馆仪式在（）。", "options": ["2006年", "2007年", "2008年", "2009年"], "answer": "2007年"},
+        {"text": "学校建校初期师资主要来源是（）。", "options": ["本校专任", "外聘兼职", "企业派驻", "政府指派"], "answer": "外聘兼职"},
+        {"text": "我校哪一年开始聘请外籍教师（）。", "options": ["1985年", "1986年", "1989年", "1993年"], "answer": "1986年"},
+        {"text": "首届“我心目中的好老师”评选于（）举办。", "options": ["2005年", "2006年", "2007年", "2008年"], "answer": "2006年"},
+        {"text": "首届“我心目中的好老师”共表彰（）。", "options": ["10名", "15名", "20名", "25名"], "answer": "20名"},
+        {"text": "下列哪项是早期教师留存的档案实物（）。", "options": ["手写讲义", "电子课件", "在线课程", "直播录像"], "answer": "手写讲义"},
+        {"text": "早期园林专业教学计划以（）形式留存。", "options": ["印刷稿", "手写稿", "电子版", "拍照版"], "answer": "手写稿"},
+        {"text": "外籍教师Stephan获得（）称号。", "options": ["优秀教师", "我心目中的好老师", "教学名师", "先进工作者"], "answer": "我心目中的好老师"},
+        {"text": "1995年开设的插花艺术课属于（）。", "options": ["园林系", "家政系", "艺术系", "外语系"], "answer": "家政系"},
+        {"text": "学校早期教师聘任主要形式是（）。", "options": ["终身制", "兼职聘任", "合同制", "人事代理"], "answer": "兼职聘任"},
+        {"text": "1986年学生特色课程是（）。", "options": ["英文打字", "计算机编程", "电商直播", "短视频制作"], "answer": "英文打字"},
+        {"text": "我校首届广播操比赛举办于（）。", "options": ["1995年", "1997年", "2000年", "2002年"], "answer": "1997年"},
+        {"text": "学生最早的社会实践地点包括（）。", "options": ["萧山万向节厂", "阿里巴巴", "海康威视", "吉利集团"], "answer": "萧山万向节厂"},
+        {"text": "首届社团文化节“社团之夜”在（）举办。", "options": ["2002年", "2004年", "2006年", "2008年"], "answer": "2004年"},
+        {"text": "早期学生奖学金不包括（）。", "options": ["邵氏奖学金", "王家扬奖学金", "国家奖学金", "扬帆奖学金"], "answer": "国家奖学金"},
+        {"text": "邵氏奖学金设立于（）。", "options": ["1989年前后", "1999年前后", "2009年前后", "2019年前后"], "answer": "1989年前后"},
+        {"text": "王家扬树人奖学金颁发始于（）。", "options": ["2008年", "2010年", "2012年", "2015年"], "answer": "2008年"},
+        {"text": "学生义务劳动档案最早记录于（）。", "options": ["1987年", "1994年", "1997年", "2002年"], "answer": "1987年"}
+    ];
+
+
+    // ---------- 2. 应用状态 ----------
+    let currentQuestions = [];      // 抽出的10道题 (存储题目对象及用户答案)
+    let userAnswers = new Array(10).fill(null);  // 存储每道题所选选项字母 A/B/C/D
+    let currentIndex = 0;           // 当前第几题 (0~9)
+    let timeLeft = 180;              // 限定时间 秒数 (180秒)
+    let timerInterval = null;
+    let quizActive = true;           // 是否答题进行中 (若时间到或已提交则禁止)
+    let isFinished = false;          // 是否已经完成考试展示成绩
+
+    // DOM元素引用
+    const dynamicPanel = document.getElementById('dynamicPanel');
+
+    // 辅助函数: 随机抽取N道不同的题目
+    function getRandomQuestions(n, fullArray) {
+        if (n > fullArray.length) n = fullArray.length;
+        const shuffled = [...fullArray];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled.slice(0, n);
+    }
+
+    // 渲染当前题目界面
+    function renderCurrentQuestion() {
+        if (!quizActive || isFinished) return;
+        const q = currentQuestions[currentIndex];
+        if (!q) return;
+        const selectedVal = userAnswers[currentIndex];
+        // 构建选项html
+        const letters = ['A', 'B', 'C', 'D'];
+        const optionsHtml = q.options.map((opt, idx) => {
+            const letter = letters[idx];
+            const isChecked = (selectedVal === letter);
+            return `
+                <div class="option-item" data-opt="${letter}" style="--option-index:${idx}">
+                    <input type="radio" name="questionOption" value="${letter}" id="opt_${letter}" ${isChecked ? 'checked' : ''}>
+                    <label class="option-prefix" for="opt_${letter}">${letter}</label>
+                    <span class="option-text">${escapeHtml(opt)}</span>
+                </div>
+            `;
+        }).join('');
+
+        const totalQ = currentQuestions.length;
+        const progress = `第 ${currentIndex+1} / ${totalQ} 题`;
+        const progressPercent = Math.round(((currentIndex + 1) / totalQ) * 100);
+        const html = `
+            <div class="info-bar">
+                <div class="status-row">
+                    <div class="q-counter"><span>当前进度</span><strong>${progress}</strong></div>
+                    <div class="timer-box"><span>剩余</span><span class="timer" id="timerDisplay">${formatTime(timeLeft)}</span></div>
+                </div>
+                <div class="progress-track" style="--progress:${progressPercent}%"><span></span></div>
+            </div>
+            <div class="question-area">
+                <div class="question-card">
+                    <div class="question-kicker">Question ${String(currentIndex + 1).padStart(2, '0')}</div>
+                    <div class="question-text">${escapeHtml(q.text)}</div>
+                </div>
+                <div class="options-list" id="optionsList">
+                    ${optionsHtml}
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="secondary" id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>上一题</button>
+                <button class="primary" id="nextBtn">${currentIndex === totalQ-1 ? '提交答卷' : '下一题'}</button>
+            </div>
+            <div class="restart-area">
+                <button class="secondary" id="restartQuizBtn">重新抽题 · 再答一次</button>
+            </div>
+            <div class="footer-note">国际档案日主题活动 | 每题仅有一个正确答案，提交后自动评分</div>
+        `;
+        dynamicPanel.innerHTML = html;
+
+        // 绑定选项变化事件
+        const container = document.getElementById('optionsList');
+        if (container) {
+            const radioInputs = container.querySelectorAll('input[type="radio"]');
+            radioInputs.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (!quizActive || isFinished) return;
+                    const selectedValue = e.target.value;
+                    userAnswers[currentIndex] = selectedValue;
+                });
+            });
+            // 点击整行快捷选择
+            const optionDivs = container.querySelectorAll('.option-item');
+            optionDivs.forEach(div => {
+                div.addEventListener('click', (e) => {
+                    if (e.target.tagName !== 'INPUT') {
+                        const radio = div.querySelector('input');
+                        if (radio && !radio.disabled && quizActive && !isFinished) {
+                            radio.checked = true;
+                            const changeEvt = new Event('change', { bubbles: true });
+                            radio.dispatchEvent(changeEvt);
+                        }
+                    }
+                });
+            });
+        }
+
+        // 绑定按钮事件
+        document.getElementById('prevBtn')?.addEventListener('click', () => {
+            if (!quizActive || isFinished) return;
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+            }
+        });
+        document.getElementById('nextBtn')?.addEventListener('click', () => {
+            if (!quizActive || isFinished) return;
+            // 如果当前题目未选择答案，提示但允许留空
+            if (userAnswers[currentIndex] === null) {
+                if (!confirm("当前题目尚未选择答案，可以留空提交/下一题，但该题将视为错误。是否继续？")) {
+                    return;
+                }
+            }
+            if (currentIndex === currentQuestions.length - 1) {
+                // 提交并判分
+                finishQuizAndScore();
+            } else {
+                currentIndex++;
+                renderCurrentQuestion();
+            }
+        });
+        document.getElementById('restartQuizBtn')?.addEventListener('click', () => {
+            resetAndRestart();
+        });
+
+        // 更新时间显示
+        const timerSpan = document.getElementById('timerDisplay');
+        if (timerSpan) timerSpan.innerText = formatTime(timeLeft);
+    }
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+    }
+
+    // 倒计时启动
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!quizActive || isFinished) return;
+            if (timeLeft <= 1) {
+                // 时间到
+                clearInterval(timerInterval);
+                timerInterval = null;
+                timeLeft = 0;
+                if (!isFinished) {
+                    alert("⏰ 时间到！将自动提交答卷。");
+                    finishQuizAndScore();
+                }
+            } else {
+                timeLeft--;
+                const timerSpan = document.getElementById('timerDisplay');
+                if (timerSpan) timerSpan.innerText = formatTime(timeLeft);
+            }
+        }, 1000);
+    }
+
+    // 完成考试并自动判分
+    function finishQuizAndScore() {
+        if (isFinished) return;
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false;
+        isFinished = true;
+        // 计算成绩
+        let correctCount = 0;
+        const details = [];
+        const letters = ['A', 'B', 'C', 'D'];
+        for (let i = 0; i < currentQuestions.length; i++) {
+            const q = currentQuestions[i];
+            const userAns = userAnswers[i];
+            // answer 存的是选项文本, 先换算成对应的字母再比较
+            const correctLetter = letters[q.options.indexOf(q.answer)];
+            const isCorrect = (userAns && userAns === correctLetter);
+            if (isCorrect) correctCount++;
+            details.push({
+                text: q.text,
+                user: userAns || '未作答',
+                correct: `${correctLetter}. ${q.answer}`,
+                isCorrect: isCorrect
+            });
+        }
+        const total = currentQuestions.length;
+        const scorePercent = Math.round((correctCount / total) * 100);
+        const resultTitle = scorePercent >= 90 ? '兰台之星' : scorePercent >= 70 ? '档案达人' : scorePercent >= 50 ? '记忆探索者' : '继续挑战';
+        // 生成结果面板
+        let resultHtml = `
+            <div class="result-panel">
+                <div class="result-title">${resultTitle}</div>
+                <div class="score-big">${scorePercent}<span>%</span></div>
+                <div class="score-meta">答对 ${correctCount} / ${total} 题</div>
+                <div class="feedback">感谢参与国际档案日主题活动。答案已完成核对，可展开查看每题答题结果。</div>
+                <hr>
+                <details>
+                    <summary>查看每道题正确答案与你的作答</summary>
+                    <div class="answer-list">
+                        ${details.map((d, idx) => `
+                            <p class="answer-item">
+                                <strong>${idx+1}.</strong> ${escapeHtml(d.text)}<br>
+                                正确答案: ${escapeHtml(d.correct)} &nbsp;&nbsp;
+                                你的选项: ${escapeHtml(d.user)}
+                                <span class="answer-status ${d.isCorrect ? '' : 'wrong'}">${d.isCorrect ? '正确' : '待复盘'}</span>
+                            </p>
+                        `).join('')}
+                    </div>
+                </details>
+                <div class="restart-area">
+                    <button id="finalRestartBtn" class="primary">重新开始挑战</button>
+                </div>
+            </div>
+        `;
+        dynamicPanel.innerHTML = resultHtml;
+        document.getElementById('finalRestartBtn')?.addEventListener('click', () => resetAndRestart());
+    }
+
+    // 重置整个活动（重新抽题，重新计时）
+    function resetAndRestart() {
+        if (timerInterval) clearInterval(timerInterval);
+        // 随机抽取10道新题
+        currentQuestions = getRandomQuestions(10, FULL_QUESTION_SET);
+        userAnswers = new Array(10).fill(null);
+        currentIndex = 0;
+        timeLeft = 180;       // 180秒
+        quizActive = true;
+        isFinished = false;
+        // 重新渲染
+        renderCurrentQuestion();
+        startTimer();
+    }
+
+    // 初始化程序 (首次加载)
+    function initQuiz() {
+        // 随机抽10题
+        currentQuestions = getRandomQuestions(10, FULL_QUESTION_SET);
+        userAnswers = new Array(10).fill(null);
+        currentIndex = 0;
+        timeLeft = 180;
+        quizActive = true;
+        isFinished = false;
+        renderCurrentQuestion();
+        startTimer();
+    }
+
+    // 简单防XSS
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str).replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    initQuiz();
+</script>
+</body>
+</html>
